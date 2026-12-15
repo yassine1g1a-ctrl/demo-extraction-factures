@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block titre %}Facture {{ doc.id }}{% endblock %}
+{% block contenu %}
+{% set x = doc.donnees %}
+<p><a href="/">&larr; Liste</a></p>
+<div class="grille">
+  <div><embed src="/documents/{{ doc.id }}/pdf" type="application/pdf"></div>
+  <div>
+    <div class="carte">
+      <h2>{{ doc.fichier }}
+        <span class="badge {{ doc.statut }}">{{ "auto-validé" if doc.statut == "auto_valide" else "à vérifier" }}</span>
+        {% if doc.valide_humain %}<span class="badge humain">validé par {{ doc.valide_par }}</span>{% endif %}
+      </h2>
+      <p class="petit">Extracteur : {{ doc.extracteur }} · score {{ "%.2f"|format(doc.score) }} (heuristique, pas une probabilité)</p>
+      <table>
+        {% for c in champs %}
+        <tr><th>{{ c }}</th>
+            <td class="{{ 'douteux' if c in douteux }}">{{ x.get(c) if x.get(c) is not none else "— (absent)" }}</td></tr>
+        {% endfor %}
+      </table>
+      {% if doc.anomalies %}
+      <ul>{% for a in doc.anomalies %}<li class="douteux">{{ a.message }}</li>{% endfor %}</ul>
+      {% else %}<p class="petit">Aucune anomalie détectée.</p>{% endif %}
+    </div>
+
+    <div class="carte">
+      <h2>Lignes extraites</h2>
+      <table class="{{ 'douteux' if 'lignes' in douteux }}">
+        <tr><th>Description</th><th class="num">Qté</th><th class="num">PU</th><th class="num">Total</th></tr>
+        {% for l in x.lignes %}<tr><td>{{ l.description }}</td><td class="num">{{ l.quantite }}</td><td class="num">{{ l.prix_unitaire }}</td><td class="num">{{ l.total }}</td></tr>
+        {% else %}<tr><td colspan="4">Aucune ligne.</td></tr>{% endfor %}
+      </table>
+      <p class="petit">Les lignes ne sont pas modifiables dans cette démo.</p>
+    </div>
+
+    <div class="carte">
+      <h2>Corriger un champ</h2>
+      <form class="ligne" action="/ui/documents/{{ doc.id }}/corriger" method="post">
+        <select name="champ">{% for c in champs %}<option value="{{ c }}" {{ 'selected' if c in douteux }}>{{ c }}</option>{% endfor %}</select>
+        <input name="valeur" placeholder="nouvelle valeur" required>
+        <input name="auteur" placeholder="auteur" value="controleur" required>
+        <button type="submit">Corriger</button>
+      </form>
+      <p class="petit">Montants : 1234,56 ou 1 234,56. Date : AAAA-MM-JJ ou JJ/MM/AAAA. Une correction retire la validation humaine.</p>
+    </div>
+
+    <div class="carte">
+      <h2>Validation</h2>
+      <form class="ligne" action="/ui/documents/{{ doc.id }}/valider" method="post">
+        <input name="auteur" value="controleur" required>
+        <button class="vert" type="submit">Valider ce document</button>
+      </form>
+    </div>
+
+    <div class="carte">
+      <h2>Historique</h2>
+      <table>
+        <tr><th>Date (UTC)</th><th>Qui</th><th>Champ</th><th>Avant</th><th>Après</th></tr>
+        {% for m in doc.historique %}
+        <tr><td>{{ m.date.strftime("%Y-%m-%d %H:%M:%S") }}</td><td>{{ m.auteur }}</td><td>{{ m.champ }}</td><td>{{ m.ancienne_valeur or "—" }}</td><td>{{ m.nouvelle_valeur or "—" }}</td></tr>
+        {% else %}<tr><td colspan="5">Aucune modification.</td></tr>{% endfor %}
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,723 @@
+[
+  {
+    "fichier": "facture_01.pdf",
+    "mise_en_page": "A",
+    "fournisseur": "Atelier Quenouille SARL",
+    "siret": "60908813303675",
+    "numero": "F-2025-0200",
+    "date": "2025-07-30",
+    "lignes": [
+      {
+        "description": "Maintenance mensuelle",
+        "quantite": 12.0,
+        "prix_unitaire": 232.04,
+        "total": 2784.48
+      },
+      {
+        "description": "Pose de parquet, m²",
+        "quantite": 1.0,
+        "prix_unitaire": 66.35,
+        "total": 66.35
+      }
+    ],
+    "total_ht": 2850.83,
+    "tva": 285.09,
+    "total_ttc": 3135.92,
+    "anomalie_volontaire": null,
+    "cas_difficiles": [
+      "milliers_avec_separateur"
+    ]
+  },
+  {
+    "fichier": "facture_02.pdf",
+    "mise_en_page": "B",
+    "fournisseur": "Brasserie du Vieux Pont SAS",
+    "siret": "19747925878766",
+    "numero": "2025/0133",
+    "date": "2025-05-10",
+    "lignes": [
+      {
+        "description": "Hébergement annuel",
+        "quantite": 3.0,
+        "prix_unitaire": 199.93,
+        "total": 599.79
+      }
+    ],
+    "total_ht": 599.79,
+    "tva": 32.99,
+    "total_ttc": 632.78,
+    "anomalie_volontaire": null,
+    "cas_difficiles": [
+      "date_en_lettres"
+    ]
+  },
+  {
+    "fichier": "facture_03.pdf",
+    "mise_en_page": "C",
+    "fournisseur": "Studio Nokta SAS",
+    "siret": "84920598988929",
+    "numero": "FA250605",
+    "date": "2025-06-05",
+    "lignes": [
+      {
+        "description": "Maintenance mensuelle",
+        "quantite": 3.0,
+        "prix_unitaire": 305.61,
+        "total": 916.83
+      },
+      {
+        "description": "Rédaction de contenu",
+        "quantite": 3.0,
+        "prix_unitaire": 268.24,
+        "total": 804.72
+      },
+      {
+        "description": "Pose de parquet, m²",
+        "quantite": 5.0,
+        "prix_unitaire": 48.18,
+        "total": 240.9
+      },
+      {
+        "description": "Livraison express",
+        "quantite": 5.0,
+        "prix_unitaire": 79.26,
+        "total": 396.3
+      }
+    ],
+    "total_ht": 2358.75,
+    "tva": 129.74,
+    "total_ttc": 2488.49,
+    "anomalie_volontaire": null,
+    "cas_difficiles": []
+  },
+  {
+    "fichier": "facture_04.pdf",
+    "mise_en_page": "D",
+    "fournisseur": "Inès Marchetti EI",
+    "siret": "26397218236594",
+    "numero": "2025-018",
+    "date": "2025-06-16",
+    "lignes": [
+      {
+        "description": "Livraison express",
+        "quantite": 3.0,
+        "prix_unitaire": 58.54,
+        "total": 175.62
+      },
+      {
+        "description": "Relecture et correction",
+        "quantite": 3.0,
+        "prix_unitaire": 63.49,
+        "total": 190.47
+      },
+      {
+        "description": "Maintenance mensuelle",
+        "quantite": 20.0,
+        "prix_unitaire": 179.06,
+        "total": 3581.2
+      },
+      {
+        "description": "Audit sur site",
+        "quantite": 5.0,
+        "prix_unitaire": 1068.55,
+        "total": 5342.75
+      },
+      {
+        "description": "Taille de haies",
+        "quantite": 1.0,
+        "prix_unitaire": 60.48,
+        "total": 60.48
+      },
+      {
+        "description": "Hébergement annuel",
+        "quantite": 12.0,
+        "prix_unitaire": 248.05,
+        "total": 2976.6
+      },
+      {
+        "description": "Licence logicielle",
+        "quantite": 2.0,
+        "prix_unitaire": 651.75,
+        "total": 1303.5
+      },
+      {
+        "description": "Déplacement et installation",
+        "quantite": 3.0,
+        "prix_unitaire": 179.8,
+        "total": 539.4
+      }
+    ],
+    "total_ht": 14170.02,
+    "tva": 2834.0,
+    "total_ttc": 17004.02,
+    "anomalie_volontaire": null,
+    "cas_difficiles": [
+      "milliers_avec_separateur",
+      "facture_multi_lignes"
+    ]
+  },
+  {
+    "fichier": "facture_05.pdf",
+    "mise_en_page": "E",
+    "fournisseur": "Menuiserie Valtier SARL",
+    "siret": "92415327281126",
+    "numero": "FAC-2025-02029",
+    "date": "2025-11-18",
+    "lignes": [
+      {
+        "description": "Réparation de moteur",
+        "quantite": 20.0,
+        "prix_unitaire": 627.24,
+        "total": 12544.8
+      },
+      {
+        "description": "Pose de parquet, m²",
+        "quantite": 1.0,
+        "prix_unitaire": 47.23,
+        "total": 47.23
+      },
+      {
+        "description": "Audit sur site",
+        "quantite": 20.0,
+        "prix_unitaire": 959.51,
+        "total": 19190.2
+      }
+    ],
+    "total_ht": 31782.23,
+    "tva": 2314.66,
+    "total_ttc": 34126.89,
+    "anomalie_volontaire": "total_incoherent",
+    "cas_difficiles": [
+      "date_en_lettres",
+      "milliers_avec_separateur",
+      "taux_de_tva_multiples"
+    ]
+  },
+  {
+    "fichier": "facture_06.pdf",
+    "mise_en_page": "A",
+    "fournisseur": "Transports Lacombe-Drouet SAS",
+    "siret": "68964845347059",
+    "numero": "F-2025-0330",
+    "date": "2025-06-07",
+    "lignes": [
+      {
+        "description": "Maintenance mensuelle",
+        "quantite": 1.0,
+        "prix_unitaire": 300.45,
+        "total": 300.45
+      }
+    ],
+    "total_ht": 300.45,
+    "tva": 16.52,
+    "total_ttc": 316.97,
+    "anomalie_volontaire": null,
+    "cas_difficiles": []
+  },
+  {
+    "fichier": "facture_07.pdf",
+    "mise_en_page": "B",
+    "fournisseur": "Cabinet Orbigny Conseil SARL",
+    "siret": "86785141558026",
+    "numero": "2025/0997",
+    "date": "2025-01-31",
+    "lignes": [
+      {
+        "description": "Déplacement et installation",
+        "quantite": 12.0,
+        "prix_unitaire": 125.5,
+        "total": 1506.0
+      },
+      {
+        "description": "Licence logicielle",
+        "quantite": 10.0,
+        "prix_unitaire": 1294.9,
+        "total": 12949.0
+      }
+    ],
+    "total_ht": 14455.0,
+    "tva": 795.03,
+    "total_ttc": 15250.03,
+    "anomalie_volontaire": null,
+    "cas_difficiles": [
+      "date_en_lettres",
+      "milliers_avec_separateur"
+    ]
+  },
+  {
+    "fichier": "facture_08.pdf",
+    "mise_en_page": "C",
+    "fournisseur": "Imprimerie des Trois Ponts SAS",
+    "siret": "00044602585950",
+    "numero": "FA250310",
+    "date": "2025-03-10",
+    "lignes": [
+      {
+        "description": "Réparation de moteur",
+        "quantite": 5.0,
+        "prix_unitaire": 540.11,
+        "total": 2700.55
+      }
+    ],
+    "total_ht": 2700.55,
+    "tva": 540.11,
+    "total_ttc": 3240.66,
+    "anomalie_volontaire": null,
+    "cas_difficiles": []
+  },
+  {
+    "fichier": "facture_09.pdf",
+    "mise_en_page": "D",
+    "fournisseur": "Karim Beaulieu EI",
+    "siret": "63308157460040",
+    "numero": "2025-054",
+    "date": "2025-05-24",
+    "lignes": [
+      {
+        "description": "Fourniture de câbles",
+        "quantite": 20.0,
+        "prix_unitaire": 15.56,
+        "total": 311.2
+      },
+      {
+        "description": "Formation, demi-journée",
+        "quantite": 3.0,
+        "prix_unitaire": 455.24,
+        "total": 1365.72
+      },
+      {
+        "description": "Maintenance mensuelle",
+        "quantite": 1.0,
+        "prix_unitaire": 351.99,
+        "total": 351.99
+      },
+      {
+        "description": "Cartons de 24 bouteilles",
+        "quantite": 5.0,
+        "prix_unitaire": 62.14,
+        "total": 310.7
+      },
+      {
+        "description": "Relecture et correction",
+        "quantite": 1.0,
+        "prix_unitaire": 152.3,
+        "total": 152.3
+      },
+      {
+        "description": "Réparation de moteur",
+        "quantite": 5.0,
+        "prix_unitaire": 1278.59,
+        "total": 6392.95
+      }
+    ],
+    "total_ht": 8884.86,
+    "tva": 0.0,
+    "total_ttc": 8884.86,
+    "anomalie_volontaire": null,
+    "cas_difficiles": [
+      "milliers_avec_separateur",
+      "facture_multi_lignes",
+      "tva_non_applicable_293B"
+    ]
+  },
+  {
+    "fichier": "facture_10.pdf",
+    "mise_en_page": "E",
+    "fournisseur": "Élec Montbrison SARL",
+    "siret": "38211535259674",
+    "numero": "FAC-2025-02543",
+    "date": "2025-09-11",
+    "lignes": [
+      {
+        "description": "Formation, demi-journée",
+        "quantite": 1.0,
+        "prix_unitaire": 382.68,
+        "total": 382.68
+      },
+      {
+        "description": "Relecture et correction",
+        "quantite": 2.0,
+        "prix_unitaire": 153.16,
+        "total": 306.32
+      },
+      {
+        "description": "Taille de haies",
+        "quantite": 2.0,
+        "prix_unitaire": 80.09,
+        "total": 160.18
+      }
+    ],
+    "total_ht": 849.18,
+    "tva": 169.84,
+    "total_ttc": 1019.02,
+    "anomalie_volontaire": null,
+    "cas_difficiles": [
+      "date_en_lettres",
+      "taux_de_tva_multiples"
+    ]
+  },
+  {
+    "fichier": "facture_11.pdf",
+    "mise_en_page": "A",
+    "fournisseur": "Jardins de Marcelaine EURL",
+    "siret": "21305429837868",
+    "numero": "F-2025-0579",
+    "date": "2025-10-23",
+    "lignes": [
+      {
+        "description": "Fourniture de câbles",
+        "quantite": 3.0,
+        "prix_unitaire": 20.54,
+        "total": 61.62
+      },
+      {
+        "description": "Formation, demi-journée",
+        "quantite": 10.0,
+        "prix_unitaire": 402.66,
+        "total": 4026.6
+      }
+    ],
+    "total_ht": 4088.22,
+    "tva": 817.64,
+    "total_ttc": 4905.86,
+    "anomalie_volontaire": "siret_invalide",
+    "cas_difficiles": [
+      "milliers_avec_separateur"
+    ]
+  },
+  {
+    "fichier": "facture_12.pdf",
+    "mise_en_page": "B",
+    "fournisseur": "Pixelforge Agency SAS",
+    "siret": "45207819390525",
+    "numero": "2025/0759",
+    "date": "2025-11-04",
+    "lignes": [
+      {
+        "description": "Taille de haies",
+        "quantite": 1.0,
+        "prix_unitaire": 102.28,
+        "total": 102.28
+      },
+      {
+        "description": "Impression affiches A2",
+        "quantite": 2.0,
+        "prix_unitaire": 21.28,
+        "total": 42.56
+      },
+      {
+        "description": "Licence logicielle",
+        "quantite": 10.0,
+        "prix_unitaire": 471.74,
+        "total": 4717.4
+      }
+    ],
+    "total_ht": 4862.24,
+    "tva": 486.23,
+    "total_ttc": 5348.47,
+    "anomalie_volontaire": null,
+    "cas_difficiles": [
+      "date_en_lettres",
+      "milliers_avec_separateur"
+    ]
+  },
+  {
+    "fichier": "facture_13.pdf",
+    "mise_en_page": "C",
+    "fournisseur": "Maintenance Veyrac SAS",
+    "siret": "52862671432391",
+    "numero": "FA250929",
+    "date": "2025-09-29",
+    "lignes": [
+      {
+        "description": "Hébergement annuel",
+        "quantite": 1.0,
+        "prix_unitaire": 200.43,
+        "total": 200.43
+      },
+      {
+        "description": "Livraison express",
+        "quantite": 20.0,
+        "prix_unitaire": 55.46,
+        "total": 1109.2
+      },
+      {
+        "description": "Réparation de moteur",
+        "quantite": 1.0,
+        "prix_unitaire": 1170.54,
+        "total": 1170.54
+      }
+    ],
+    "total_ht": 2480.17,
+    "tva": 496.04,
+    "total_ttc": 2976.21,
+    "anomalie_volontaire": null,
+    "cas_difficiles": []
+  },
+  {
+    "fichier": "facture_14.pdf",
+    "mise_en_page": "D",
+    "fournisseur": "Solène Aubertin EI",
+    "siret": "33240440346206",
+    "numero": "2025-030",
+    "date": "2025-06-01",
+    "lignes": [
+      {
+        "description": "Formation, demi-journée",
+        "quantite": 12.0,
+        "prix_unitaire": 611.7,
+        "total": 7340.4
+      },
+      {
+        "description": "Cartons de 24 bouteilles",
+        "quantite": 2.0,
+        "prix_unitaire": 88.87,
+        "total": 177.74
+      },
+      {
+        "description": "Relecture et correction",
+        "quantite": 5.0,
+        "prix_unitaire": 66.2,
+        "total": 331.0
+      },
+      {
+        "description": "Impression affiches A2",
+        "quantite": 10.0,
+        "prix_unitaire": 33.94,
+        "total": 339.4
+      },
+      {
+        "description": "Création de maquette",
+        "quantite": 1.0,
+        "prix_unitaire": 842.3,
+        "total": 842.3
+      },
+      {
+        "description": "Réparation de moteur",
+        "quantite": 1.0,
+        "prix_unitaire": 666.22,
+        "total": 666.22
+      },
+      {
+        "description": "Hébergement annuel",
+        "quantite": 5.0,
+        "prix_unitaire": 279.05,
+        "total": 1395.25
+      },
+      {
+        "description": "Fourniture de câbles",
+        "quantite": 20.0,
+        "prix_unitaire": 26.02,
+        "total": 520.4
+      }
+    ],
+    "total_ht": 11612.71,
+    "tva": 1161.27,
+    "total_ttc": 12773.98,
+    "anomalie_volontaire": null,
+    "cas_difficiles": [
+      "milliers_avec_separateur",
+      "facture_multi_lignes"
+    ]
+  },
+  {
+    "fichier": "facture_15.pdf",
+    "mise_en_page": "E",
+    "fournisseur": "Éditions Lunaire SAS",
+    "siret": "46895257350867",
+    "numero": "FAC-2025-09760",
+    "date": "2025-08-11",
+    "lignes": [
+      {
+        "description": "Cartons de 24 bouteilles",
+        "quantite": 1.0,
+        "prix_unitaire": 119.13,
+        "total": 119.13
+      },
+      {
+        "description": "Pose de parquet, m²",
+        "quantite": 2.0,
+        "prix_unitaire": 74.59,
+        "total": 149.18
+      },
+      {
+        "description": "Fourniture de câbles",
+        "quantite": 12.0,
+        "prix_unitaire": 11.66,
+        "total": 139.92
+      }
+    ],
+    "total_ht": 408.23,
+    "tva": 49.45,
+    "total_ttc": 457.68,
+    "anomalie_volontaire": null,
+    "cas_difficiles": [
+      "date_en_lettres",
+      "taux_de_tva_multiples"
+    ]
+  },
+  {
+    "fichier": "facture_16.pdf",
+    "mise_en_page": "A",
+    "fournisseur": "Fromagerie Haut-Sorgues SCOP",
+    "siret": "80079013184574",
+    "numero": "F-2025-0625",
+    "date": "2025-09-15",
+    "lignes": [
+      {
+        "description": "Création de maquette",
+        "quantite": 10.0,
+        "prix_unitaire": 643.23,
+        "total": 6432.3
+      },
+      {
+        "description": "Hébergement annuel",
+        "quantite": 12.0,
+        "prix_unitaire": 408.47,
+        "total": 4901.64
+      }
+    ],
+    "total_ht": 11333.94,
+    "tva": 623.37,
+    "total_ttc": 11957.31,
+    "anomalie_volontaire": null,
+    "cas_difficiles": [
+      "milliers_avec_separateur"
+    ]
+  },
+  {
+    "fichier": "facture_17.pdf",
+    "mise_en_page": "B",
+    "fournisseur": "Garage Ribeyre SARL",
+    "siret": "88364636780624",
+    "numero": "2025/0693",
+    "date": "2025-04-14",
+    "lignes": [
+      {
+        "description": "Formation, demi-journée",
+        "quantite": 12.0,
+        "prix_unitaire": 469.05,
+        "total": 5628.6
+      },
+      {
+        "description": "Hébergement annuel",
+        "quantite": 3.0,
+        "prix_unitaire": 389.76,
+        "total": 1169.28
+      },
+      {
+        "description": "Déplacement et installation",
+        "quantite": 20.0,
+        "prix_unitaire": 74.92,
+        "total": 1498.4
+      },
+      {
+        "description": "Impression affiches A2",
+        "quantite": 12.0,
+        "prix_unitaire": 55.66,
+        "total": 667.92
+      }
+    ],
+    "total_ht": 8964.2,
+    "tva": 1792.84,
+    "total_ttc": 10757.04,
+    "anomalie_volontaire": null,
+    "cas_difficiles": [
+      "date_en_lettres",
+      "milliers_avec_separateur"
+    ]
+  },
+  {
+    "fichier": "facture_18.pdf",
+    "mise_en_page": "C",
+    "fournisseur": "Optivia Solutions SAS",
+    "siret": "94818469594263",
+    "numero": "FA250924",
+    "date": "2025-09-24",
+    "lignes": [
+      {
+        "description": "Licence logicielle",
+        "quantite": 1.0,
+        "prix_unitaire": 359.32,
+        "total": 359.32
+      },
+      {
+        "description": "Maintenance mensuelle",
+        "quantite": 10.0,
+        "prix_unitaire": 285.0,
+        "total": 2850.0
+      },
+      {
+        "description": "Impression affiches A2",
+        "quantite": 1.0,
+        "prix_unitaire": 26.42,
+        "total": 26.42
+      },
+      {
+        "description": "Taille de haies",
+        "quantite": 5.0,
+        "prix_unitaire": 159.08,
+        "total": 795.4
+      }
+    ],
+    "total_ht": 4031.14,
+    "tva": 806.22,
+    "total_ttc": 4837.36,
+    "anomalie_volontaire": null,
+    "cas_difficiles": []
+  },
+  {
+    "fichier": "facture_19.pdf",
+    "mise_en_page": "D",
+    "fournisseur": "Mathis Declercq EI",
+    "siret": "59136938128107",
+    "numero": "2025-045",
+    "date": "2025-02-11",
+    "lignes": [
+      {
+        "description": "Relecture et correction",
+        "quantite": 10.0,
+        "prix_unitaire": 115.98,
+        "total": 1159.8
+      },
+      {
+        "description": "Rédaction de contenu",
+        "quantite": 1.0,
+        "prix_unitaire": 206.17,
+        "total": 206.17
+      }
+    ],
+    "total_ht": 1365.97,
+    "tva": 0.0,
+    "total_ttc": 1365.97,
+    "anomalie_volontaire": null,
+    "cas_difficiles": [
+      "milliers_avec_separateur",
+      "tva_non_applicable_293B"
+    ]
+  },
+  {
+    "fichier": "facture_20.pdf",
+    "mise_en_page": "E",
+    "fournisseur": "Cartographie Alcyon SARL",
+    "siret": "73875503550300",
+    "numero": "FAC-2025-07171",
+    "date": "2025-04-23",
+    "lignes": [
+      {
+        "description": "Maintenance mensuelle",
+        "quantite": 2.0,
+        "prix_unitaire": 151.06,
+        "total": 302.12
+      }
+    ],
+    "total_ht": 302.12,
+    "tva": 16.62,
+    "total_ttc": 318.74,
+    "anomalie_volontaire": null,
+    "cas_difficiles": [
+      "date_en_lettres",
+      "taux_de_tva_multiples"
+    ]
+  }
+]

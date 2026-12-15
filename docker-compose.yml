@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: factures
+      POSTGRES_PASSWORD: factures
+      POSTGRES_DB: factures
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U factures"]
+      interval: 3s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://factures:factures@db:5432/factures
+      STORAGE_DIR: /data/storage
+      EXTRACTOR: ${EXTRACTOR:-rules}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5-5}
+    volumes:
+      - uploads:/data/storage
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:
+  uploads:

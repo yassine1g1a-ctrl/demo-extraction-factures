@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Contrôle des factures{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <strong><a href="/">Contrôle des factures</a></strong>
+    <a href="/documents/export.csv">Export CSV</a>
+    <a href="/docs">API</a>
+    <span class="fictif">Démo : documents fictifs uniquement</span>
+  </header>
+  <main>
+    {% if erreur %}<div class="erreur">{{ erreur }}</div>{% endif %}
+    {% block contenu %}{% endblock %}
+  </main>
+</body>
+</html>
