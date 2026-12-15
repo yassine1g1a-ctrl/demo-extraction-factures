@@ -1,8 +1,8 @@
 """Génère 20 factures PDF entièrement fictives et leur vérité terrain.
 
 Tout est inventé : entreprises, personnes, adresses, SIRET (14 chiffres valides au sens de Luhn,
-tirés au hasard avec une graine fixe). Une coïncidence avec un numéro réel est possible
-en théorie ; aucun lien n'est voulu.
+tirés au hasard avec une graine fixe). Les SIREN commencent par 000, un préfixe que l'Insee
+n'attribue pas : aucun numéro ne peut correspondre à une vraie entreprise.
 
 Usage : python generate_invoices.py [--out data/invoices] [--truth data/ground_truth.json] [--seed N]
 """
@@ -92,6 +92,9 @@ def date_fr(d: date, style: str) -> str:
 
 def faux_siret(rng: random.Random) -> str:
     corps = "".join(str(rng.randint(0, 9)) for _ in range(13))
+    # SIREN forcé en 000... : préfixe que l'Insee n'attribue pas, donc aucune collision possible avec une vraie
+    # entreprise. Les 13 tirages sont conservés pour que le reste des factures (montants, dates...) ne change pas.
+    corps = "000" + corps[3:]
     return next(corps + str(c) for c in range(10) if luhn_valide(corps + str(c)))
 
 

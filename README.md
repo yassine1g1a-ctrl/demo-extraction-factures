@@ -118,6 +118,8 @@ Mesuré le 15/12/2026 avec `python evaluate.py --extractor gemini` (modèle `gem
 
 `gemini-3.8-flash` (alors modèle par défaut) était surchargé (erreurs 503/504 persistantes) et `gemini-3.6-flash` a atteint son quota (429) après 11 factures, donc ces deux modèles n'ont pas donné de mesure complète. Une première passe avec `gemini-3.5-flash-lite` avait donné 19/20 : la facture 17 avait échoué sur un 429, pas sur une erreur de lecture ; la passe complète ci-dessus est la deuxième.
 
+Depuis cette mesure, les SIRET des factures ont été régénérés avec un SIREN en `000` (aucune collision possible avec une vraie entreprise). Seul ce champ a changé ; le mode règles donne le même résultat sur la nouvelle version, le mode Gemini reste à relancer pour confirmer.
+
 Ces 20 factures fictives viennent d'un même générateur : ce résultat n'est pas une mesure sur des factures réelles.
 
 **Mode LLM (Anthropic) : non mesuré.** Aucune clé d'API Anthropic n'était disponible pour cette démo. `LLMExtractor` est couvert par des tests avec un faux client (requête construite, sortie normalisée), mais n'a jamais appelé l'API réelle ici. Aucun chiffre ne peut être donné pour lui.

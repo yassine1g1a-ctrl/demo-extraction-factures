@@ -3,7 +3,7 @@
     "fichier": "facture_01.pdf",
     "mise_en_page": "A",
     "fournisseur": "Atelier Quenouille SARL",
-    "siret": "60908813303675",
+    "siret": "00008813303677",
     "numero": "F-2025-0200",
     "date": "2025-07-30",
     "lignes": [
@@ -32,7 +32,7 @@
     "fichier": "facture_02.pdf",
     "mise_en_page": "B",
     "fournisseur": "Brasserie du Vieux Pont SAS",
-    "siret": "19747925878766",
+    "siret": "00047925878762",
     "numero": "2025/0133",
     "date": "2025-05-10",
     "lignes": [
@@ -55,7 +55,7 @@
     "fichier": "facture_03.pdf",
     "mise_en_page": "C",
     "fournisseur": "Studio Nokta SAS",
-    "siret": "84920598988929",
+    "siret": "00020598988929",
     "numero": "FA250605",
     "date": "2025-06-05",
     "lignes": [
@@ -94,7 +94,7 @@
     "fichier": "facture_04.pdf",
     "mise_en_page": "D",
     "fournisseur": "Inès Marchetti EI",
-    "siret": "26397218236594",
+    "siret": "00097218236590",
     "numero": "2025-018",
     "date": "2025-06-16",
     "lignes": [
@@ -160,7 +160,7 @@
     "fichier": "facture_05.pdf",
     "mise_en_page": "E",
     "fournisseur": "Menuiserie Valtier SARL",
-    "siret": "92415327281126",
+    "siret": "00015327281125",
     "numero": "FAC-2025-02029",
     "date": "2025-11-18",
     "lignes": [
@@ -197,7 +197,7 @@
     "fichier": "facture_06.pdf",
     "mise_en_page": "A",
     "fournisseur": "Transports Lacombe-Drouet SAS",
-    "siret": "68964845347059",
+    "siret": "00064845347059",
     "numero": "F-2025-0330",
     "date": "2025-06-07",
     "lignes": [
@@ -218,7 +218,7 @@
     "fichier": "facture_07.pdf",
     "mise_en_page": "B",
     "fournisseur": "Cabinet Orbigny Conseil SARL",
-    "siret": "86785141558026",
+    "siret": "00085141558024",
     "numero": "2025/0997",
     "date": "2025-01-31",
     "lignes": [
@@ -269,7 +269,7 @@
     "fichier": "facture_09.pdf",
     "mise_en_page": "D",
     "fournisseur": "Karim Beaulieu EI",
-    "siret": "63308157460040",
+    "siret": "00008157460042",
     "numero": "2025-054",
     "date": "2025-05-24",
     "lignes": [
@@ -324,7 +324,7 @@
     "fichier": "facture_10.pdf",
     "mise_en_page": "E",
     "fournisseur": "Élec Montbrison SARL",
-    "siret": "38211535259674",
+    "siret": "00011535259672",
     "numero": "FAC-2025-02543",
     "date": "2025-09-11",
     "lignes": [
@@ -360,7 +360,7 @@
     "fichier": "facture_11.pdf",
     "mise_en_page": "A",
     "fournisseur": "Jardins de Marcelaine EURL",
-    "siret": "21305429837868",
+    "siret": "00005429837869",
     "numero": "F-2025-0579",
     "date": "2025-10-23",
     "lignes": [
@@ -389,7 +389,7 @@
     "fichier": "facture_12.pdf",
     "mise_en_page": "B",
     "fournisseur": "Pixelforge Agency SAS",
-    "siret": "45207819390525",
+    "siret": "00007819390522",
     "numero": "2025/0759",
     "date": "2025-11-04",
     "lignes": [
@@ -425,7 +425,7 @@
     "fichier": "facture_13.pdf",
     "mise_en_page": "C",
     "fournisseur": "Maintenance Veyrac SAS",
-    "siret": "52862671432391",
+    "siret": "00062671432391",
     "numero": "FA250929",
     "date": "2025-09-29",
     "lignes": [
@@ -458,7 +458,7 @@
     "fichier": "facture_14.pdf",
     "mise_en_page": "D",
     "fournisseur": "Solène Aubertin EI",
-    "siret": "33240440346206",
+    "siret": "00040440346209",
     "numero": "2025-030",
     "date": "2025-06-01",
     "lignes": [
@@ -524,7 +524,7 @@
     "fichier": "facture_15.pdf",
     "mise_en_page": "E",
     "fournisseur": "Éditions Lunaire SAS",
-    "siret": "46895257350867",
+    "siret": "00095257350868",
     "numero": "FAC-2025-09760",
     "date": "2025-08-11",
     "lignes": [
@@ -560,7 +560,7 @@
     "fichier": "facture_16.pdf",
     "mise_en_page": "A",
     "fournisseur": "Fromagerie Haut-Sorgues SCOP",
-    "siret": "80079013184574",
+    "siret": "00079013184571",
     "numero": "F-2025-0625",
     "date": "2025-09-15",
     "lignes": [
@@ -589,7 +589,7 @@
     "fichier": "facture_17.pdf",
     "mise_en_page": "B",
     "fournisseur": "Garage Ribeyre SARL",
-    "siret": "88364636780624",
+    "siret": "00064636780625",
     "numero": "2025/0693",
     "date": "2025-04-14",
     "lignes": [
@@ -631,7 +631,7 @@
     "fichier": "facture_18.pdf",
     "mise_en_page": "C",
     "fournisseur": "Optivia Solutions SAS",
-    "siret": "94818469594263",
+    "siret": "00018469594263",
     "numero": "FA250924",
     "date": "2025-09-24",
     "lignes": [
@@ -670,7 +670,7 @@
     "fichier": "facture_19.pdf",
     "mise_en_page": "D",
     "fournisseur": "Mathis Declercq EI",
-    "siret": "59136938128107",
+    "siret": "00036938128109",
     "numero": "2025-045",
     "date": "2025-02-11",
     "lignes": [
@@ -700,7 +700,7 @@
     "fichier": "facture_20.pdf",
     "mise_en_page": "E",
     "fournisseur": "Cartographie Alcyon SARL",
-    "siret": "73875503550300",
+    "siret": "00075503550305",
     "numero": "FAC-2025-07171",
     "date": "2025-04-23",
     "lignes": [
