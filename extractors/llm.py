@@ -36,9 +36,10 @@ TOOL = {
                     "required": ["description", "quantite", "prix_unitaire", "total"],
                 },
             },
-            "total_ht": _NUM,
+            "total_ht": {**_NUM, "description": "Total hors taxes. Sans ligne « Total HT » (TVA non applicable), "
+                         "c'est le montant de « Net à payer » ou « Total »."},
             "tva": {**_NUM, "description": "Montant total de TVA ; 0 si TVA non applicable."},
-            "total_ttc": _NUM,
+            "total_ttc": {**_NUM, "description": "Total toutes taxes comprises (« Net à payer »)."},
         },
         "required": ["fournisseur", "siret", "numero", "date", "lignes", "total_ht", "tva", "total_ttc"],
     },

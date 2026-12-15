@@ -116,3 +116,9 @@ def test_gemini_reessaie_apres_un_delai_depasse(pdf_exemple):
     attentes = []
     f = GeminiExtractor(client=Muet(json.dumps({"numero": "1"})), dormir=attentes.append).extract(pdf_exemple)
     assert f["numero"] == "1" and attentes == [2]
+
+
+def test_schema_precise_le_total_ht_sans_tva():
+    """Facture en franchise de TVA : pas de ligne « Total HT », le modèle doit lire « Net à payer »."""
+    desc = SCHEMA["properties"]["total_ht"]["description"]
+    assert "Net à payer" in desc and "TVA non applicable" in desc

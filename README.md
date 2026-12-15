@@ -28,7 +28,7 @@ PDF ──> extractors/            ──> validation.py ──> app/ (FastAPI +
 | `validation.py` | contrôles, score de confiance, statut `auto_valide` ou `a_verifier` |
 | `app/` | API, base de données, écran de contrôle |
 | `evaluate.py` | compare l'extraction à la vérité terrain |
-| `tests/` | 55 tests pytest |
+| `tests/` | 56 tests pytest |
 
 Choix de conception :
 
@@ -106,7 +106,7 @@ Les deux anomalies volontaires sont `facture_05` (TTC imprimé supérieur de 30 
 
 ### Mode Gemini
 
-Mesuré le 15/12/2026 avec `python evaluate.py --extractor gemini` (modèle `gemini-3.5-flash-lite`) sur les 20 mêmes factures :
+Mesuré le 15/12/2026 avec `python evaluate.py --extractor gemini` (modèle `gemini-3.5-flash-lite`) sur les 20 factures actuelles (SIRET en `000`) :
 
 | Indicateur | Résultat |
 |---|---|
@@ -117,9 +117,7 @@ Mesuré le 15/12/2026 avec `python evaluate.py --extractor gemini` (modèle `gem
 | Anomalies volontaires détectées | 100,0 % (2/2) |
 | Factures saines envoyées en contrôle | 0,0 % (0/18) |
 
-`gemini-3.8-flash` (alors modèle par défaut) était surchargé (erreurs 503/504 persistantes) et `gemini-3.6-flash` a atteint son quota (429) après 11 factures, donc ces deux modèles n'ont pas donné de mesure complète. Une première passe avec `gemini-3.5-flash-lite` avait donné 19/20 : la facture 17 avait échoué sur un 429, pas sur une erreur de lecture ; la passe complète ci-dessus est la deuxième.
-
-Depuis cette mesure, les SIRET des factures ont été régénérés avec un SIREN en `000` (aucune collision possible avec une vraie entreprise). Seul ce champ a changé ; le mode règles donne le même résultat sur la nouvelle version, le mode Gemini reste à relancer pour confirmer.
+Une passe précédente avec ce modèle avait donné 159/160 : sur `facture_09.pdf` (franchise de TVA, pas de ligne « Total HT », seulement « Net à payer »), le modèle renvoyait parfois `total_ht` vide. J'ai précisé la consigne du champ `total_ht` dans le schéma (`extractors/llm.py`, commune aux modes Gemini et Anthropic) et la mesure ci-dessus est la passe faite après ce changement. Elle a été faite sur ces mêmes 20 factures, donc le réglage est jugé sur le jeu qui l'a motivé. Les erreurs 503 passagères sont absorbées par les nouveaux essais automatiques ; une passe antérieure a tout de même eu un échec 503 persistant sur `facture_03.pdf`, résolu en relançant.
 
 Ces 20 factures fictives viennent d'un même générateur : ce résultat n'est pas une mesure sur des factures réelles.
 
