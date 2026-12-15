@@ -28,7 +28,7 @@ PDF ──> extractors/            ──> validation.py ──> app/ (FastAPI +
 | `validation.py` | contrôles, score de confiance, statut `auto_valide` ou `a_verifier` |
 | `app/` | API, base de données, écran de contrôle |
 | `evaluate.py` | compare l'extraction à la vérité terrain |
-| `tests/` | 51 tests pytest |
+| `tests/` | 55 tests pytest |
 
 Choix de conception :
 
@@ -36,6 +36,7 @@ Choix de conception :
 - `LLMExtractor` envoie le texte du PDF (pdfplumber) à l'API Anthropic, avec un outil dont le schéma impose la forme de la sortie. La consigne demande de recopier les valeurs sans les corriger, pour que la validation voie les erreurs du document. Modèle : variable `ANTHROPIC_MODEL` (défaut `claude-sonnet-5-5`).
 - `GeminiExtractor` fait la même chose avec l'API Gemini de Google : même schéma (imposé en sortie JSON), même consigne. Le fournisseur de modèle se change par une variable, sans toucher au reste. Modèle : variable `GEMINI_MODEL` (défaut `gemini-3.5-flash-lite`, le seul qui a tenu les 20 factures sur l'offre gratuite le 15/12/2026).
 - Le score est une heuristique (1 moins une pénalité par anomalie), pas une probabilité. Le statut ne dépend que de la présence d'anomalies : un seul contrôle qui échoue envoie le document en vérification.
+- L'écran de contrôle affiche la première page de la facture et surligne chaque valeur lue à l'endroit où elle est imprimée (`app/reperes.py`, positions des mots via pdfplumber) ; les montants incohérents sont encadrés en rouge et l'écart est calculé.
 - Une correction manuelle relance la validation, écrit une ligne d'historique (qui, quand, ancienne et nouvelle valeur) et retire la validation humaine.
 
 ## Lancer en local

@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from extractors import ExtractionError, Extractor, ExtractorUnavailable, get_extractor
 
-from . import services
+from . import reperes, services
 from .db import Base, Document, make_engine
 
 BASE = Path(__file__).parent
@@ -110,6 +110,12 @@ def create_app(database_url: str | None = None, extractor: Extractor | None = No
     def pdf(doc_id: int, s: Session = Depends(session)):
         return FileResponse(trouver(s, doc_id).chemin, media_type="application/pdf")
 
+    @app.get("/documents/{doc_id}/apercu.png")
+    def apercu(doc_id: int, s: Session = Depends(session)):
+        """Première page en image, pour l'écran de contrôle (le PDF reste disponible via /pdf)."""
+        return Response(reperes.apercu_png(trouver(s, doc_id).chemin), media_type="image/png",
+                        headers={"Cache-Control": "max-age=3600"})
+
     @app.patch("/documents/{doc_id}")
     def corriger(doc_id: int, corr: CorrectionIn, s: Session = Depends(session)):
         try:
@@ -126,22 +132,43 @@ def create_app(database_url: str | None = None, extractor: Extractor | None = No
 
     @app.get("/", include_in_schema=False)
     def accueil(request: Request, s: Session = Depends(session)):
-        return templates.TemplateResponse(request, "index.html", {"docs": services.lister(s), "erreur": request.query_params.get("erreur")})
+        tous = services.lister(s)
+        filtre = request.query_params.get("statut")
+        if filtre not in ("auto_valide", "a_verifier"):
+            filtre = None
+        comptes = {"tous": len(tous), "auto_valide": sum(d.statut == "auto_valide" for d in tous)}
+        comptes["a_verifier"] = comptes["tous"] - comptes["auto_valide"]
+        docs = [d for d in tous if filtre is None or d.statut == filtre]
+        return templates.TemplateResponse(request, "index.html", {
+            "docs": docs, "comptes": comptes, "filtre": filtre, "erreur": request.query_params.get("erreur")})
 
     @app.post("/ui/televerser", include_in_schema=False)
-    async def ui_televerser(file: UploadFile = File(...), s: Session = Depends(session), ext: Extractor = Depends(extracteur)):
-        try:
-            doc = await ingerer(file, s, ext)
-        except HTTPException as e:
-            return RedirectResponse(f"/?erreur={quote(str(e.detail))}", status_code=303)
-        return RedirectResponse(f"/ui/documents/{doc.id}", status_code=303)
+    async def ui_televerser(files: list[UploadFile] = File(...), s: Session = Depends(session),
+                            ext: Extractor = Depends(extracteur)):
+        """Dépôt sans JavaScript : plusieurs fichiers possibles ; le script de la page passe par l'API."""
+        erreurs, dernier = [], None
+        for f in files:
+            try:
+                dernier = await ingerer(f, s, ext)
+            except HTTPException as e:
+                erreurs.append(f"{f.filename} : {e.detail}")
+        if erreurs:
+            return RedirectResponse(f"/?erreur={quote(' ; '.join(erreurs))}", status_code=303)
+        if len(files) == 1 and dernier is not None:
+            return RedirectResponse(f"/ui/documents/{dernier.id}", status_code=303)
+        return RedirectResponse("/", status_code=303)
 
     @app.get("/ui/documents/{doc_id}", include_in_schema=False)
     def ui_detail(request: Request, doc_id: int, s: Session = Depends(session)):
         doc = trouver(s, doc_id)
         douteux = {c for a in doc.anomalies for c in a["champs"]}
+        try:
+            boites = reperes.reperes(doc.chemin, doc.donnees)
+        except Exception:  # aperçu impossible : l'écran reste utilisable sans surlignage
+            boites = {}
         return templates.TemplateResponse(request, "detail.html", {
-            "doc": doc, "douteux": douteux, "champs": services.CHAMPS_EDITABLES,
+            "doc": doc, "douteux": douteux, "champs": services.CHAMPS_EDITABLES, "boites": boites,
+            "maj": request.query_params.get("maj") == "1",
             "erreur": request.query_params.get("erreur")})
 
     @app.post("/ui/documents/{doc_id}/corriger", include_in_schema=False)
@@ -151,12 +178,12 @@ def create_app(database_url: str | None = None, extractor: Extractor | None = No
             services.corriger_champ(s, trouver(s, doc_id), champ, valeur, auteur or "anonyme")
         except services.ErreurMetier as e:
             return RedirectResponse(f"/ui/documents/{doc_id}?erreur={quote(str(e))}", status_code=303)
-        return RedirectResponse(f"/ui/documents/{doc_id}", status_code=303)
+        return RedirectResponse(f"/ui/documents/{doc_id}?maj=1", status_code=303)
 
     @app.post("/ui/documents/{doc_id}/valider", include_in_schema=False)
     def ui_valider(doc_id: int, auteur: str = Form("anonyme"), s: Session = Depends(session)):
         services.valider_humain(s, trouver(s, doc_id), auteur or "anonyme")
-        return RedirectResponse(f"/ui/documents/{doc_id}", status_code=303)
+        return RedirectResponse(f"/ui/documents/{doc_id}?maj=1", status_code=303)
 
     return app
 

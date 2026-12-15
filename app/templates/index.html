@@ -1,34 +1,55 @@
 {% extends "base.html" %}
+{% set motifs = {"total_incoherent": "Total incohérent", "siret_invalide": "SIRET invalide", "champ_manquant": "Champ manquant",
+                 "date_implausible": "Date douteuse", "ligne_incoherente": "Ligne incohérente", "lignes_incoherentes": "Lignes ≠ total HT"} %}
+{% macro euros(v) %}{% if v is none %}—{% else %}{{ "{:,.2f}".format(v).replace(",", " ").replace(".", ",") }} €{% endif %}{% endmacro %}
+{% macro date_fr(v) %}{% if v %}{{ v[8:10] }}/{{ v[5:7] }}/{{ v[0:4] }}{% else %}—{% endif %}{% endmacro %}
 {% block contenu %}
-<div class="carte">
-  <form class="ligne" action="/ui/televerser" method="post" enctype="multipart/form-data">
-    <label>Ajouter une facture PDF <input type="file" name="file" accept="application/pdf" required></label>
-    <button type="submit">Extraire</button>
-  </form>
+<div class="tete">
+  <h1>Factures reçues</h1>
+  <nav class="onglets" aria-label="Filtrer par statut">
+    <a href="/" {% if not filtre %}aria-current="true"{% endif %}>Toutes<b>{{ comptes.tous }}</b></a>
+    <a href="/?statut=auto_valide" {% if filtre == "auto_valide" %}aria-current="true"{% endif %}>Validées<b>{{ comptes.auto_valide }}</b></a>
+    <a href="/?statut=a_verifier" {% if filtre == "a_verifier" %}aria-current="true"{% endif %}>À vérifier<b>{{ comptes.a_verifier }}</b></a>
+  </nav>
 </div>
-<table>
-  <thead><tr><th>#</th><th>Fichier</th><th>Fournisseur</th><th>Numéro</th><th>Date</th><th class="num">Total TTC</th><th class="num">Score</th><th>Statut</th><th>Anomalies</th></tr></thead>
-  <tbody>
-  {% for d in docs %}
-    {% set x = d.donnees %}
-    {% set dout = [] %}{% for a in d.anomalies %}{% for c in a.champs %}{% if dout.append(c) %}{% endif %}{% endfor %}{% endfor %}
-    <tr>
-      <td><a href="/ui/documents/{{ d.id }}">{{ d.id }}</a></td>
-      <td>{{ d.fichier }}</td>
-      <td class="{{ 'douteux' if 'fournisseur' in dout }}">{{ x.fournisseur or "—" }}</td>
-      <td class="{{ 'douteux' if 'numero' in dout }}">{{ x.numero or "—" }}</td>
-      <td class="{{ 'douteux' if 'date' in dout }}">{{ x.date or "—" }}</td>
-      <td class="num {{ 'douteux' if 'total_ttc' in dout }}">{{ "%.2f"|format(x.total_ttc) if x.total_ttc is not none else "—" }}</td>
-      <td class="num">{{ "%.2f"|format(d.score) }}</td>
-      <td>
-        <span class="badge {{ d.statut }}">{{ "auto-validé" if d.statut == "auto_valide" else "à vérifier" }}</span>
-        {% if d.valide_humain %}<span class="badge humain">validé par {{ d.valide_par }}</span>{% endif %}
-      </td>
-      <td class="petit">{{ d.anomalies | map(attribute="code") | join(", ") }}</td>
-    </tr>
-  {% else %}
-    <tr><td colspan="9">Aucun document. Téléversez un PDF (exemples dans data/invoices/).</td></tr>
-  {% endfor %}
-  </tbody>
-</table>
+
+<section class="depot" id="depot" aria-label="Ajouter des factures">
+  <form action="/ui/televerser" method="post" enctype="multipart/form-data">
+    <strong>Déposez des factures PDF ici</strong>
+    <span>ou choisissez des fichiers. Chaque facture est lue puis contrôlée.</span>
+    <label class="bouton" for="fichiers">Choisir des fichiers</label>
+    <input id="fichiers" type="file" name="files" accept="application/pdf" multiple>
+    <noscript><button class="bouton" type="submit">Envoyer</button></noscript>
+  </form>
+  <ol class="envois" id="envois" aria-live="polite"></ol>
+  <p class="bilan" id="bilan" aria-live="polite"></p>
+</section>
+
+<div class="liste">
+  <table>
+    <thead><tr><th>Fournisseur</th><th class="masque">Numéro</th><th class="masque">Date</th><th class="num">Total TTC</th><th>Statut</th><th class="masque">Point à vérifier</th></tr></thead>
+    <tbody>
+    {% for d in docs %}
+      {% set x = d.donnees %}
+      {% set lien = "/ui/documents/" ~ d.id %}
+      <tr class="{{ 'ko' if d.statut == 'a_verifier' }}">
+        <td><a href="{{ lien }}">{{ x.fournisseur or d.fichier }}</a></td>
+        <td class="masque"><a href="{{ lien }}" tabindex="-1">{{ x.numero or "—" }}</a></td>
+        <td class="masque"><a href="{{ lien }}" tabindex="-1">{{ date_fr(x.date) }}</a></td>
+        <td class="num"><a href="{{ lien }}" tabindex="-1">{{ euros(x.total_ttc) }}</a></td>
+        <td><a href="{{ lien }}" tabindex="-1">
+          {% if d.valide_humain %}<span class="statut humain">Validée par {{ d.valide_par }}</span>
+          {% else %}<span class="statut {{ d.statut }}">{{ "Validée" if d.statut == "auto_valide" else "À vérifier" }}</span>{% endif %}
+        </a></td>
+        <td class="masque pourquoi"><a href="{{ lien }}" tabindex="-1">{% for a in d.anomalies %}{{ motifs.get(a.code, a.code) }}{% if not loop.last %}, {% endif %}{% endfor %}</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6"><div class="vide">
+        {% if filtre %}<strong>Aucune facture dans cette catégorie.</strong><a href="/">Voir toutes les factures</a>
+        {% else %}<strong>Aucune facture pour l'instant.</strong>Déposez des PDF ci-dessus : chacun est lu, puis contrôlé.{% endif %}
+      </div></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
 {% endblock %}

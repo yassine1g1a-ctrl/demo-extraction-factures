@@ -7,15 +7,19 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <header>
-    <strong><a href="/">Contrôle des factures</a></strong>
-    <a href="/documents/export.csv">Export CSV</a>
-    <a href="/docs">API</a>
+  <header class="top">
+    <a class="logo" href="/"><i aria-hidden="true"></i>Contrôle des factures</a>
+    <nav class="nav">
+      <a href="/" {% if request.url.path == "/" or request.url.path.startswith("/ui/") %}aria-current="page"{% endif %}>Factures</a>
+      <a href="/documents/export.csv">Export CSV</a>
+      <a href="/docs">API</a>
+    </nav>
     <span class="fictif">Démo : documents fictifs uniquement</span>
   </header>
   <main>
-    {% if erreur %}<div class="erreur">{{ erreur }}</div>{% endif %}
+    {% if erreur %}<div class="erreur" role="alert">{{ erreur }}</div>{% endif %}
     {% block contenu %}{% endblock %}
   </main>
+  <script src="/static/app.js" defer></script>
 </body>
 </html>

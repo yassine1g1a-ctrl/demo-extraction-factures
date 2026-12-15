@@ -1,66 +1,118 @@
 {% extends "base.html" %}
-{% block titre %}Facture {{ doc.id }}{% endblock %}
-{% block contenu %}
 {% set x = doc.donnees %}
-<p><a href="/">&larr; Liste</a></p>
-<div class="grille">
-  <div><embed src="/documents/{{ doc.id }}/pdf" type="application/pdf"></div>
-  <div>
-    <div class="carte">
-      <h2>{{ doc.fichier }}
-        <span class="badge {{ doc.statut }}">{{ "auto-validé" if doc.statut == "auto_valide" else "à vérifier" }}</span>
-        {% if doc.valide_humain %}<span class="badge humain">validé par {{ doc.valide_par }}</span>{% endif %}
-      </h2>
-      <p class="petit">Extracteur : {{ doc.extracteur }} · score {{ "%.2f"|format(doc.score) }} (heuristique, pas une probabilité)</p>
-      <table>
-        {% for c in champs %}
-        <tr><th>{{ c }}</th>
-            <td class="{{ 'douteux' if c in douteux }}">{{ x.get(c) if x.get(c) is not none else "— (absent)" }}</td></tr>
+{% block titre %}Facture {{ x.numero or doc.fichier }}{% endblock %}
+{% set libelles = {"fournisseur": "Fournisseur", "siret": "SIRET", "numero": "Numéro", "date": "Date",
+                   "total_ht": "Total HT", "tva": "TVA", "total_ttc": "Total TTC"} %}
+{% set titres = {"total_incoherent": "Le total TTC ne correspond pas", "siret_invalide": "Le SIRET n'est pas valide",
+                 "champ_manquant": "Une information manque", "date_implausible": "La date est douteuse",
+                 "ligne_incoherente": "Une ligne ne tombe pas juste", "lignes_incoherentes": "Les lignes ne font pas le total HT"} %}
+{% macro euros(v) %}{% if v is none %}—{% else %}{{ "{:,.2f}".format(v).replace(",", " ").replace(".", ",") }} €{% endif %}{% endmacro %}
+{% macro valeur(k) %}{% set v = x.get(k) %}{% if v is none or v == "" %}absent
+{%- elif k in ("total_ht", "tva", "total_ttc") %}{{ euros(v) }}
+{%- elif k == "date" %}{{ v[8:10] }}/{{ v[5:7] }}/{{ v[0:4] }}
+{%- elif k == "siret" and v|length == 14 %}{{ v[0:3] }} {{ v[3:6] }} {{ v[6:9] }} {{ v[9:] }}
+{%- else %}{{ v }}{% endif %}{% endmacro %}
+
+{% block contenu %}
+<a class="retour" href="/">&larr; Toutes les factures</a>
+<div class="split">
+  <section class="doc" aria-label="Aperçu du document">
+    <div class="feuille" id="feuille">
+      <img src="/documents/{{ doc.id }}/apercu.png" alt="Première page de {{ doc.fichier }}">
+      {% for k, b in boites.items() if k in libelles %}
+      <span class="surligne {{ 'faux' if k in douteux }}" data-champ="{{ k }}" style="--i:{{ loop.index0 }};left:{{ '%.3f'|format(b[0]*100 - 0.4) }}%;top:{{ '%.3f'|format(b[1]*100 - 0.5) }}%;width:{{ '%.3f'|format((b[2]-b[0])*100 + 0.8) }}%;height:{{ '%.3f'|format((b[3]-b[1])*100 + 1) }}%"></span>
+      {% endfor %}
+    </div>
+    <a class="pdf" href="/documents/{{ doc.id }}/pdf" target="_blank" rel="noopener">Ouvrir le PDF d'origine ({{ doc.fichier }})</a>
+  </section>
+
+  <section>
+    <div class="titre">
+      <h1>Facture {{ x.numero or doc.fichier }}</h1>
+      {% if doc.valide_humain %}<span class="pastille humain">Validée par {{ doc.valide_par }}</span>
+      {% else %}<span class="pastille {{ doc.statut }}">{{ "Validée" if doc.statut == "auto_valide" else "À vérifier" }}</span>{% endif %}
+    </div>
+    <p class="meta">{{ x.fournisseur or "Fournisseur inconnu" }}. Les valeurs lues sont surlignées sur le document.
+      Lecture : {{ "règles" if doc.extracteur == "rules" else doc.extracteur }}.</p>
+
+    <div class="champs">
+      {% for k in libelles %}
+      <div class="champ {{ 'faux' if k in douteux }} {{ 'absent' if k not in boites }}" data-champ="{{ k }}">
+        <i aria-hidden="true"></i><span>{{ libelles[k] }}</span><b>{{ valeur(k) }}</b>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% for a in doc.anomalies %}
+    <div class="alerte" role="status">
+      <strong>{{ titres.get(a.code, "Point à vérifier") }}</strong>
+      {% if a.code == "total_incoherent" %}
+        {% set attendu = x.total_ht + x.tva %}
+        <div class="calcul">
+          <span>Total HT</span><b>{{ euros(x.total_ht) }}</b>
+          <span>TVA</span><b>{{ euros(x.tva) }}</b>
+          <hr>
+          <span>Total attendu</span><b>{{ euros(attendu) }}</b>
+          <span>Total imprimé</span><b>{{ euros(x.total_ttc) }}</b>
+          <span class="ecart">Écart</span><b class="ecart">{{ euros((x.total_ttc - attendu)|abs) }}</b>
+        </div>
+      {% elif a.code == "siret_invalide" %}
+        <p>Le numéro imprimé ne respecte pas la clé de contrôle des SIRET : faute de frappe probable sur la facture.</p>
+      {% else %}
+        <p>{{ a.message }}</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+
+    <div class="bloc">
+      <h2>Corriger une valeur</h2>
+      <form class="ligne" action="/ui/documents/{{ doc.id }}/corriger" method="post">
+        <select name="champ" aria-label="Champ à corriger">
+          {% for c in champs %}<option value="{{ c }}" {{ 'selected' if (c == 'total_ttc' and 'total_ttc' in douteux) or (c in douteux and 'total_ttc' not in douteux and loop.first) }}>{{ libelles.get(c, c) }}</option>{% endfor %}
+        </select>
+        <input name="valeur" placeholder="Nouvelle valeur" required aria-label="Nouvelle valeur">
+        <input name="auteur" value="contrôleur" required aria-label="Votre nom">
+        <button class="bouton" type="submit">Corriger</button>
+      </form>
+      <p class="aide">Montants : 1234,56 ou 1 234,56. Dates : JJ/MM/AAAA. Une correction relance les contrôles et retire la validation.</p>
+    </div>
+
+    <div class="bloc">
+      <h2>Validation</h2>
+      {% if doc.valide_humain %}
+        <p class="ok-msg">Validée par {{ doc.valide_par }} le {{ doc.valide_le.strftime("%d/%m/%Y à %H:%M") }} (UTC).</p>
+      {% else %}
+      <form class="ligne" action="/ui/documents/{{ doc.id }}/valider" method="post">
+        <input name="auteur" value="contrôleur" required aria-label="Votre nom">
+        <button class="bouton vert" type="submit">Valider cette facture</button>
+      </form>
+      {% endif %}
+    </div>
+
+    {% if x.lignes %}
+    <div class="bloc">
+      <h2>Lignes lues</h2>
+      <table class="lignes">
+        <tr><th>Description</th><th class="num">Qté</th><th class="num">Prix unitaire HT</th><th class="num">Total HT</th></tr>
+        {% for l in x.lignes %}<tr><td>{{ l.description }}</td><td class="num">{{ ('%g' % l.quantite).replace('.', ',') if l.quantite is not none else '—' }}</td><td class="num">{{ euros(l.prix_unitaire) }}</td><td class="num">{{ euros(l.total) }}</td></tr>{% endfor %}
+      </table>
+    </div>
+    {% endif %}
+
+    {% if doc.historique %}
+    <div class="bloc">
+      <h2>Historique</h2>
+      <table class="histo">
+        <tr><th>Date (UTC)</th><th>Par</th><th>Champ</th><th>Avant</th><th>Après</th></tr>
+        {% for m in doc.historique %}
+        <tr class="{{ 'nouveau' if loop.last and maj }}">
+          <td>{{ m.date.strftime("%d/%m/%Y %H:%M") }}</td><td>{{ m.auteur }}</td><td>{{ libelles.get(m.champ, m.champ) }}</td>
+          <td class="avant">{{ m.ancienne_valeur or "—" }}</td><td class="apres">{{ m.nouvelle_valeur or "—" }}</td>
+        </tr>
         {% endfor %}
       </table>
-      {% if doc.anomalies %}
-      <ul>{% for a in doc.anomalies %}<li class="douteux">{{ a.message }}</li>{% endfor %}</ul>
-      {% else %}<p class="petit">Aucune anomalie détectée.</p>{% endif %}
     </div>
-
-    <div class="carte">
-      <h2>Lignes extraites</h2>
-      <table class="{{ 'douteux' if 'lignes' in douteux }}">
-        <tr><th>Description</th><th class="num">Qté</th><th class="num">PU</th><th class="num">Total</th></tr>
-        {% for l in x.lignes %}<tr><td>{{ l.description }}</td><td class="num">{{ l.quantite }}</td><td class="num">{{ l.prix_unitaire }}</td><td class="num">{{ l.total }}</td></tr>
-        {% else %}<tr><td colspan="4">Aucune ligne.</td></tr>{% endfor %}
-      </table>
-      <p class="petit">Les lignes ne sont pas modifiables dans cette démo.</p>
-    </div>
-
-    <div class="carte">
-      <h2>Corriger un champ</h2>
-      <form class="ligne" action="/ui/documents/{{ doc.id }}/corriger" method="post">
-        <select name="champ">{% for c in champs %}<option value="{{ c }}" {{ 'selected' if c in douteux }}>{{ c }}</option>{% endfor %}</select>
-        <input name="valeur" placeholder="nouvelle valeur" required>
-        <input name="auteur" placeholder="auteur" value="controleur" required>
-        <button type="submit">Corriger</button>
-      </form>
-      <p class="petit">Montants : 1234,56 ou 1 234,56. Date : AAAA-MM-JJ ou JJ/MM/AAAA. Une correction retire la validation humaine.</p>
-    </div>
-
-    <div class="carte">
-      <h2>Validation</h2>
-      <form class="ligne" action="/ui/documents/{{ doc.id }}/valider" method="post">
-        <input name="auteur" value="controleur" required>
-        <button class="vert" type="submit">Valider ce document</button>
-      </form>
-    </div>
-
-    <div class="carte">
-      <h2>Historique</h2>
-      <table>
-        <tr><th>Date (UTC)</th><th>Qui</th><th>Champ</th><th>Avant</th><th>Après</th></tr>
-        {% for m in doc.historique %}
-        <tr><td>{{ m.date.strftime("%Y-%m-%d %H:%M:%S") }}</td><td>{{ m.auteur }}</td><td>{{ m.champ }}</td><td>{{ m.ancienne_valeur or "—" }}</td><td>{{ m.nouvelle_valeur or "—" }}</td></tr>
-        {% else %}<tr><td colspan="5">Aucune modification.</td></tr>{% endfor %}
-      </table>
-    </div>
-  </div>
+    {% endif %}
+  </section>
 </div>
 {% endblock %}

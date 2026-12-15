@@ -85,12 +85,34 @@ def test_erreurs(client, tmp_path):
 def test_ecran_de_controle(client, jeu):
     doc = televerser(client, jeu[0] / "facture_05.pdf").json()
     page = client.get("/")
-    assert page.status_code == 200 and "à vérifier" in page.text and "facture_05.pdf" in page.text
+    assert page.status_code == 200 and "À vérifier" in page.text and doc["donnees"]["fournisseur"] in page.text
     detail = client.get(f"/ui/documents/{doc['id']}")
-    assert 'class="douteux"' in detail.text and "Corriger un champ" in detail.text
+    assert 'class="champ faux' in detail.text and "Corriger une valeur" in detail.text
     r = client.post(f"/ui/documents/{doc['id']}/corriger", data={"champ": "numero", "valeur": "N-9", "auteur": "ctrl"}, follow_redirects=False)
     assert r.status_code == 303
     r = client.post(f"/ui/documents/{doc['id']}/valider", data={"auteur": "ctrl"}, follow_redirects=False)
     assert r.status_code == 303
     assert client.get(f"/documents/{doc['id']}").json()["valide_humain"] is True
     assert client.get(f"/documents/{doc['id']}/pdf").headers["content-type"] == "application/pdf"
+
+
+def test_apercu_et_reperes(client, jeu):
+    dossier, _ = jeu
+    doc = televerser(client, dossier / "facture_05.pdf").json()
+    r = client.get(f"/documents/{doc['id']}/apercu.png")
+    assert r.status_code == 200 and r.content.startswith(b"\x89PNG")
+    page = client.get(f"/ui/documents/{doc['id']}").text
+    # chaque champ lu est surligné sur l'aperçu, les trois montants incohérents encadrés
+    assert page.count('class="surligne ') == 7 and page.count('class="surligne faux"') == 3
+    assert "Total attendu" in page and "Écart" in page
+
+
+def test_depot_multiple_et_filtres(client, jeu):
+    dossier, _ = jeu
+    fichiers = [("files", (n, open(dossier / n, "rb"), "application/pdf")) for n in ("facture_01.pdf", "facture_05.pdf")]
+    r = client.post("/ui/televerser", files=fichiers, follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/"
+    accueil = client.get("/").text
+    assert "Toutes<b>2</b>" in accueil and "À vérifier<b>1</b>" in accueil
+    filtre = client.get("/?statut=a_verifier").text
+    assert filtre.count('<tr class="ko">') == 1 and "Total incohérent" in filtre
