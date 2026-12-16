@@ -2,6 +2,8 @@
 
 Démo d'automatisation : lire des factures PDF, en extraire les champs, contrôler leur cohérence et envoyer à un humain ce qui est douteux.
 
+**[▶ Voir la démo en vidéo (49 s)](media/demo_controle_factures.mp4)** : dépôt de 20 factures, détection des anomalies, correction et validation dans l'écran de contrôle.
+
 **Toutes les données sont fictives.** Les entreprises, les personnes, les adresses et les SIRET sont inventés (les SIRET respectent le format et la clé de Luhn, mais sont tirés au hasard). Toute ressemblance avec une entreprise réelle serait fortuite. Aucune facture réelle n'est utilisée.
 
 ## Le problème

@@ -8,4 +8,5 @@ app.db
 storage/
 *.egg-info/
 eval_gemini.txt
-media/
+media/*
+!media/demo_controle_factures.mp4
